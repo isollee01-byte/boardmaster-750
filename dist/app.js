@@ -16,7 +16,7 @@ function createResourcePlaceholder(category) {
 }
 async function loadResources() {
   try {
-    const response = await fetch('resources/index.json', { cache: 'no-store' });
+    const response = await fetch('resources/index.json?v=1407578a', { cache: 'no-store' });
     if (!response.ok) throw new Error('자료 목록 조회 실패');
     const items = await response.json();
     const list = document.querySelector('.resource-list');
@@ -46,11 +46,11 @@ async function loadResources() {
     list.replaceChildren(fragment);
     resourceRows = [...list.querySelectorAll('.resource-row')];
     document.querySelector('#resource-notice').textContent = items.length
-      ? '자료 제목을 누르면 첨부파일을 내려받을 수 있습니다. 자료가 없는 분류는 준비 중으로 표시됩니다.'
+      ? '자료 제목을 누르면 첨부파일을 내려받을 수 있습니다.'
       : '현재 공개된 첨부파일은 없습니다. 자료 제목을 누르면 제공 상태와 문의 안내를 확인할 수 있습니다.';
     filterResources();
   } catch {
-    document.querySelector('#resource-notice').textContent = '자료 목록을 불러오지 못했습니다. 새로고침하거나 상담 문의를 이용해 주세요.';
+    document.querySelector('#resource-notice').textContent = '최신 목록을 불러오지 못했습니다. 위 자료 제목을 눌러 파일을 내려받으세요.';
   }
 }
 function filterResources() {
